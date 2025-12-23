@@ -1,0 +1,123 @@
+* {
+  box-sizing: border-box
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background: #ffe9e6;
+  color: #432
+}
+
+.wrap {
+  max-width: 100vh;
+  margin: 0 auto
+}
+
+#board {
+  position: relative;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  width: 100%;
+  max-width: 600px
+}
+
+#board::before {
+  content: '';
+  display: block;
+  padding-top: 100%
+}
+
+/* square */
+
+#board .slot {
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .09;
+  /* mờ hơn nữa */
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  /* viền rõ hơn */
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4);
+  /* phân tách rõ */
+  transition: opacity .15s ease, outline .15s ease;
+}
+
+#board .slot.top {
+  clip-path: polygon(0% 0%, 100% 0%, 50% 50%);
+}
+
+#board .slot.left {
+  clip-path: polygon(0% 0%, 0% 100%, 50% 50%);
+}
+
+#board .slot.right {
+  clip-path: polygon(100% 0%, 100% 100%, 50% 50%);
+}
+
+#board .slot.bottom {
+  clip-path: polygon(0% 100%, 100% 100%, 50% 50%);
+}
+
+#board .slot.hover {
+  outline: 3px dashed rgba(255, 133, 120, .8)
+}
+
+#board .slot.filled {
+  opacity: 1;
+  border: none;
+  box-shadow: none
+}
+
+#board .slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none
+}
+
+#tray {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 140px;
+  padding: 12px;
+  background: #ffe9e6;
+  border: 2px dashed #f1a6a1;
+  border-radius: 16px;
+  justify-content: center
+}
+
+#tray img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  cursor: grab
+}
+
+#status {
+  min-height: 28px;
+  margin: 10px 0;
+  font-weight: 600
+}
+
+#reset {
+  padding: 10px 16px;
+  border: 0;
+  background: #ff8578;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(255, 133, 120, .35)
+}
+
+#reset:active {
+  transform: translateY(1px)
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghép Tranh – Drag & Drop (Viền ngăn cách)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap" style="text-align: center;">
+    <p>Kéo các mảnh từ khay bên dưới và thả vào đúng vị trí trên bảng.</p>
+    <div id="board">
+      <div class="slot top"    data-slot="top"    style="background-image:url('assets/letter_top.png')"></div>
+      <div class="slot left"   data-slot="left"   style="background-image:url('assets/letter_left.png')"></div>
+      <div class="slot right"  data-slot="right"  style="background-image:url('assets/letter_right.png')"></div>
+      <div class="slot bottom" data-slot="bottom" style="background-image:url('assets/letter_bottom.png')"></div>
+    </div>
+    <div id="tray"></div>
+    <div id="status"></div>
+    <button id="reset">Chơi lại</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
